@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Container from "../../components/ui/Container.astro";
+import Tag from "../../components/ui/Tag.astro";
 
 export async function getStaticPaths() {
   const entries = await getCollection("work");
@@ -11,17 +12,29 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, summary, company, role, duration, tint, cover } = entry.data;
+const { name, title, subtitle, tags, summary, company, role, duration, tint, cover, hidden } =
+  entry.data;
+// The browser tab and search result lead with the product name when there is one.
+const pageTitle = name ? `${name}: ${title}` : title;
 // Shared links preview this case study's cover rather than the site-wide image.
 const preview = await getImage({ src: cover, width: 1200, format: "jpg" });
 ---
 
-<BaseLayout title={title} description={summary} image={preview.src}>
+<BaseLayout title={pageTitle} description={summary} image={preview.src} noindex={hidden}>
+  {hidden && (
+    <p class="draft-banner">Draft shared for feedback. This page isn't listed on the site yet.</p>
+  )}
   <article>
     <header class="header" style={`--header-tint: var(--tint-${tint})`}>
       <Container width="feature" class="reading">
-        <p class="meta">{company}</p>
+        <p class="meta">{name ? `${name} · ${company}` : company}</p>
         <h1>{title}</h1>
+        {subtitle && <p class="subtitle">{subtitle}</p>}
+        {tags.length > 0 && (
+          <ul class="tags" role="list">
+            {tags.map((tag) => <li><Tag>{tag}</Tag></li>)}
+          </ul>
+        )}
         <dl class="details">
           <div>
             <dt>Role</dt>
@@ -56,8 +69,49 @@ const preview = await getImage({ src: cover, width: 1200, format: "jpg" });
   }
 
   .case-body > :global(p:has(img)),
-  .case-body > :global(.gallery) {
+  .case-body > :global(.gallery),
+  .case-body > :global(.wide) {
     max-width: none;
+  }
+
+  /* Cards and other blocks get more room around them than paragraphs do. */
+  .case-body > :global(.wide),
+  .case-body > :global(.takeaway) {
+    margin-block: var(--space-xl);
+  }
+
+  /* Fixed to the bottom so it stays clear of the header's hide-on-scroll behaviour. */
+  .draft-banner {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    padding: var(--space-2xs) var(--gutter);
+    background: var(--color-surface-raised);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .subtitle {
+    margin-top: var(--space-sm);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-top: var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags :global(.tag) {
+    font-size: var(--text-sm);
+    color: var(--color-text);
   }
 
   /* Starts behind the transparent site header so the tint shows through it. */

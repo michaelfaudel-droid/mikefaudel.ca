@@ -1,0 +1,102 @@
+---
+/*
+ * Two columns comparing how things worked before and after the design, as
+ * short lists. Good for showing a change at a glance (e.g. four steps → one).
+ */
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  before: string[];
+  after: string[];
+  beforeTitle?: string;
+  afterTitle?: string;
+}
+
+const { before, after, beforeTitle = "Before", afterTitle = "After" } = Astro.props;
+---
+
+<div class="compare wide">
+  <section class="side before">
+    <h3><Icon name="alert" /> {beforeTitle}</h3>
+    <ul>
+      {before.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+  <span class="arrow" aria-hidden="true">→</span>
+  <section class="side after">
+    <h3><Icon name="check" /> {afterTitle}</h3>
+    <ul>
+      {after.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  .side {
+    align-self: stretch;
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-card);
+  }
+
+  .after {
+    border-color: var(--color-positive-border);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-md);
+    color: var(--color-text-strong);
+  }
+
+  .before h3 {
+    color: var(--color-text-muted);
+  }
+
+  .after h3 :global(.icon) {
+    color: var(--color-positive);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-left: var(--space-md);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  .before ul {
+    color: var(--color-text-subtle);
+  }
+
+  .after ul {
+    color: var(--color-text);
+  }
+
+  .arrow {
+    font-size: var(--text-xl);
+    color: var(--color-text-subtle);
+  }
+
+  @media (width < 48rem) {
+    .compare {
+      grid-template-columns: 1fr;
+    }
+
+    .arrow {
+      justify-self: center;
+      rotate: 90deg;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+/*
+ * The case study's short version, right under the header: the problem, what
+ * I did, and what it achieved, with optional headline numbers. A reader who
+ * stops here should still know why the project mattered.
+ */
+import Icon, { type IconName } from "../ui/Icon.astro";
+
+interface Props {
+  problem: string;
+  role: string;
+  impact: string;
+  stats?: { value: string; label: string }[];
+}
+
+const { problem, role, impact, stats = [] } = Astro.props;
+
+const rows: { icon: IconName; label: string; text: string }[] = [
+  { icon: "target", label: "The problem", text: problem },
+  { icon: "pen", label: "What I did", text: role },
+  { icon: "sparkles", label: "The impact", text: impact },
+];
+---
+
+<section class="glance wide" aria-label="At a glance">
+  <div class="rows">
+    {rows.map(({ icon, label, text }) => (
+      <div class="row">
+        <span class="badge"><Icon name={icon} /></span>
+        <h2 class="label">{label}</h2>
+        <p>{text}</p>
+      </div>
+    ))}
+  </div>
+  {stats.length > 0 && (
+    <dl class="stats">
+      {stats.map(({ value, label }) => (
+        <div>
+          <dt>{value}</dt>
+          <dd>{label}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</section>
+
+<style>
+  .glance {
+    padding: var(--space-lg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+  }
+
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-lg);
+  }
+
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-icon-bg);
+    color: var(--color-text-strong);
+  }
+
+  .label {
+    margin: var(--space-sm) 0 var(--space-2xs);
+    font-size: var(--text-md);
+    color: var(--color-text-strong);
+  }
+
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    font-size: var(--text-stat);
+    line-height: var(--leading-tight);
+    color: var(--color-text-strong);
+  }
+
+  dd {
+    margin-top: var(--space-2xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+  }
+
+  @media (width < 48rem) {
+    .glance {
+      padding: var(--space-md);
+    }
+  }
+</style>

@@ -87,6 +87,9 @@
   --color-accent: var(--blue-500);
   --color-focus: var(--blue-500);
   --color-on-accent: var(--white);
+  --color-icon-bg: color-mix(in srgb, var(--white) 7%, transparent); /* square behind case study icons */
+  --color-positive: var(--flip-1);
+  --color-positive-border: color-mix(in srgb, var(--flip-1) 35%, transparent);
 
   /* ---------- Semantic: typography ---------- */
   --text-xs: 0.75rem;   /* 12 */

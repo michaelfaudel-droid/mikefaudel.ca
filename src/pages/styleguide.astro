@@ -18,6 +18,17 @@ import Stats from "../components/content/Stats.astro";
 import Facts from "../components/content/Facts.astro";
 import Quote from "../components/content/Quote.astro";
 import LogoTicker from "../components/content/LogoTicker.astro";
+import AtAGlance from "../components/content/AtAGlance.astro";
+import Cards from "../components/content/Cards.astro";
+import BeforeAfter from "../components/content/BeforeAfter.astro";
+import Takeaway from "../components/content/Takeaway.astro";
+import Icon, { type IconName } from "../components/ui/Icon.astro";
+
+const iconNames: IconName[] = [
+  "target", "alert", "search", "users", "sitemap", "refresh", "pen", "layers", "puzzle",
+  "rocket", "share", "book", "sliders", "activity", "shield", "check", "message",
+  "dashboard", "text", "branch", "history", "palette", "bot", "sparkles", "lightbulb",
+];
 import { Image } from "astro:assets";
 import logoA from "../assets/work/copilot-studio/03.png";
 import logoB from "../assets/work/copilot-studio/04.png";
@@ -241,6 +252,33 @@ const radii = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--ra
     </section>
 
     <section>
+      <h2>Highlight blocks (for MDX)</h2>
+      <AtAGlance
+        problem="At a glance: what was wrong, in a sentence or two."
+        role="What I did, and what I owned."
+        impact="What it achieved, with a number if there is one."
+        stats={[{ value: "4,000+", label: "Optional headline numbers" }]}
+      />
+      <Cards
+        numbered
+        items={[
+          { icon: "search", title: "Cards", text: "Icon, title and a sentence each." },
+          { icon: "users", title: "Numbered", text: "Add numbered for process steps." },
+          { icon: "sitemap", title: "Five items", text: "Short last rows stretch to fill." },
+          { icon: "refresh", title: "Fourth", text: "Four items sit in one row." },
+          { icon: "rocket", title: "Fifth", text: "Five sit as three and two." },
+        ]}
+      />
+      <BeforeAfter before={["How it worked before"]} after={["How it works after"]} />
+      <Takeaway>One sentence that sums up the lesson.</Takeaway>
+      <div class="icon-row">
+        {iconNames.map((name) => (
+          <span title={name}><Icon name={name} /></span>
+        ))}
+      </div>
+    </section>
+
+    <section>
       <h2>Logo ticker (for MDX)</h2>
       <LogoTicker title="Customers">
         <p>
@@ -294,6 +332,18 @@ const radii = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--ra
 
   section h2 {
     margin-bottom: var(--space-md);
+  }
+
+  section > :global(.wide),
+  section > :global(.takeaway) {
+    margin-bottom: var(--space-md);
+  }
+
+  .icon-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    color: var(--color-text);
   }
 
   code {

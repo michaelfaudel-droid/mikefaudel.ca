@@ -1,0 +1,89 @@
+---
+/*
+ * A grid of short cards, each with an icon, a title and a sentence or two.
+ * Use it to pull key points out of a wall of text: process steps, product
+ * areas, results. `numbered` shows a step number above each card's title.
+ */
+import Icon, { type IconName } from "../ui/Icon.astro";
+
+interface Props {
+  items: { icon: IconName; title: string; text: string }[];
+  numbered?: boolean;
+}
+
+const { items, numbered = false } = Astro.props;
+
+// Lay out on a 12-column grid: 4 cards per row for 4 items, otherwise 3 (2 for 2).
+// A short last row is stretched to fill the width, so no card sits alone.
+const n = items.length;
+const perRow = n === 4 ? 4 : n === 2 ? 2 : 3;
+const leftover = n % perRow;
+const span = (i: number) => (leftover && i >= n - leftover ? 12 / leftover : 12 / perRow);
+---
+
+<ul class="cards wide" role="list">
+  {items.map(({ icon, title, text }, i) => (
+    <li class="card" style={`--span: ${span(i)}`}>
+      <span class="badge"><Icon name={icon} /></span>
+      {numbered && <span class="step">Step {i + 1}</span>}
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    grid-column: span var(--span);
+    padding: var(--space-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-card);
+  }
+
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-icon-bg);
+    color: var(--color-text-strong);
+  }
+
+  .step {
+    display: block;
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-subtle);
+  }
+
+  h3 {
+    margin: var(--space-3xs) 0 var(--space-2xs);
+    font-size: var(--text-md);
+    line-height: var(--leading-snug);
+    color: var(--color-text-strong);
+  }
+
+  p {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+  }
+
+  @media (width < 48rem) {
+    .card {
+      grid-column: span 12;
+    }
+  }
+</style>

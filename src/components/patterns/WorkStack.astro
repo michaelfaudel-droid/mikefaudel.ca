@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { featuredOnly = false } = Astro.props;
-const entries = (await getCollection("work", ({ data }) => !featuredOnly || data.featured)).sort(
+const entries = (await getCollection("work", ({ data }) => !data.hidden && (!featuredOnly || data.featured))).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---

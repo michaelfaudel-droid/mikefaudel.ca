@@ -6,7 +6,14 @@ const work = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/work" }),
   schema: ({ image }) =>
     z.object({
+      // Product or project name, shown above the headline (e.g. "Component Collections").
+      name: z.string().optional(),
+      // The page headline: what the work achieved, not just what it was.
       title: z.string(),
+      // One line under the headline saying why the work mattered.
+      subtitle: z.string().optional(),
+      // Short phrases a scanner should catch, shown as chips under the headline.
+      tags: z.array(z.string()).default([]),
       cardTitle: z.string(),
       summary: z.string(),
       company: z.string(),
@@ -19,6 +26,9 @@ const work = defineCollection({
       glow: z.enum(["green", "orange", "blue"]).default("blue"),
       order: z.number(),
       featured: z.boolean().default(true),
+      // A draft shared by link for feedback: left off Home and Work, out of the
+      // sitemap and search, with a banner. Its file name must end in "-draft".
+      hidden: z.boolean().default(false),
     }),
 });
 

@@ -8,7 +8,7 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     mdx(),
-    // The styleguide is an internal reference page, so keep it out of search.
-    sitemap({ filter: (page) => !page.includes("/styleguide") }),
+    // The styleguide and draft case studies (shared by link) stay out of search.
+    sitemap({ filter: (page) => !page.includes("/styleguide") && !page.endsWith("-draft") }),
   ],
 });

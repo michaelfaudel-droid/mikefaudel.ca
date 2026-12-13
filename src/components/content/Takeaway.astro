@@ -1,0 +1,50 @@
+---
+/*
+ * One big sentence that sums up a lesson or insight, so the point of a
+ * closing section is visible without reading it. The slot is the sentence.
+ */
+import Icon from "../ui/Icon.astro";
+
+interface Props {
+  label?: string;
+}
+
+const { label = "Takeaway" } = Astro.props;
+---
+
+<aside class="takeaway">
+  <span class="label"><Icon name="lightbulb" /> {label}</span>
+  <p class="text"><slot /></p>
+</aside>
+
+<style>
+  .takeaway {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-subtle);
+  }
+
+  .label :global(.icon) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .text {
+    margin-top: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    color: var(--color-text-strong);
+  }
+</style>

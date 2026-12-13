@@ -113,7 +113,8 @@ src/
     AmbientBackground.astro  Animated drifting circles and grain (canvas)
     ui/                 Generic pieces: Button, Container, SectionHeading, Tag, CopyButton, WordFlip, ShineChip
     patterns/           Portfolio pieces: CaseStudyFeature (card), WorkStack (stacking list), ExperienceCard
-    content/            Blocks used inside case study MDX: Stats, Facts, Gallery, Quote, LogoTicker
+    content/            Blocks used inside case study MDX: Stats, Facts, Gallery, Quote, LogoTicker,
+                        AtAGlance, Cards, BeforeAfter, Takeaway (icons: ui/Icon.astro)
   content.config.ts     Schema for case study front matter
   content/work/*.mdx    One file per case study (text and component blocks)
   data/experience.ts    Roles shown under "Experience" (Home uses `summary`, About uses `detail`)
@@ -176,6 +177,7 @@ Key facts:
 | Footer links | `src/components/SiteFooter.astro` |
 | Case study text | `src/content/work/<slug>.mdx` |
 | New case study | New `src/content/work/<slug>.mdx`, with images in `src/assets/work/<slug>/`. Front matter is described in README.md and `src/content.config.ts`. It appears on Home and Work automatically, ordered by `order`; set `featured: false` to show it on Work only. |
+| Share a draft case study for feedback | Copy the case study to `src/content/work/<slug>-draft.mdx` and add `hidden: true` to its front matter. It's served at `/work/<slug>-draft` with a "Draft" banner, but isn't on Home or Work, in the sitemap, or indexed by search. Anyone with the link can see it. Delete the file once the draft replaces the real one. |
 | Card title, summary, stats on a card | That case study's front matter (`cardTitle`, `summary`, `stats`) |
 | Card glow / page header colour | Front matter `glow` (green, orange, blue) and `tint` (blue, purple, green, brown, red) |
 | Customer logos (Copilot Studio) | `<LogoTicker>` block in `copilot-studio.mdx`, with files in `src/assets/work/copilot-studio/logos/`. Recolour new logos to the same grey (#A4A4A4) with transparent backgrounds. |
