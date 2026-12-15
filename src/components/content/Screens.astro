@@ -1,0 +1,69 @@
+---
+/*
+ * Screenshots with a short title and caption each, side by side on wide
+ * screens and stacked on phones. Use it to walk through how a feature works,
+ * one step per screen. `numbered` adds "Step 1", "Step 2"… above each title.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  items: { image: ImageMetadata; alt: string; title: string; text: string }[];
+  numbered?: boolean;
+}
+
+const { items, numbered = false } = Astro.props;
+---
+
+<div class="screens wide">
+  {items.map(({ image, alt, title, text }, i) => (
+    <figure>
+      <Image src={image} alt={alt} width={1200} />
+      <figcaption>
+        {numbered && <span class="step">Step {i + 1}</span>}
+        <strong>{title}</strong>
+        <span class="text">{text}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-lg) var(--space-md);
+  }
+
+  /* Each figure shares the row tracks, so captions line up even when screenshots differ in height. */
+  figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-3xs);
+    margin-top: var(--space-sm);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  .step {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-subtle);
+  }
+
+  strong {
+    font-size: var(--text-md);
+    color: var(--color-text-strong);
+  }
+
+  .text {
+    color: var(--color-text-muted);
+  }
+</style>

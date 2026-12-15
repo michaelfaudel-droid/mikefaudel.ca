@@ -1,10 +1,10 @@
 ---
 name: "Component Collections"
 title: "Taking Copilot Studio's #2 customer request from 0 to 1"
-subtitle: "Build once, reuse everywhere: reusable agent components now used by about 1 in 8 agents on the platform."
+subtitle: "Build once, reuse everywhere: reusable agent components, now used by 1 in 8 agents on the platform."
 cardTitle: "Component Collections: 0→1 feature design for Copilot Studio"
-summary: "Sole designer, from discovery to general availability, on Copilot Studio's second most-requested feature: reusable bundles of agent components. In public preview it reached 4,000+ monthly users and about 1 in 8 agents on the platform."
-tags: ["0→1 feature design", "Sole designer", "Discovery to GA", "Enterprise AI"]
+summary: "Sole designer, from discovery to general availability, on Copilot Studio's second most-requested customer feature: reusable bundles of agent components. In public preview it reached 4,000+ monthly users, and 1 in 8 agents on the platform used it."
+tags: ["0→1 feature design", "Enterprise AI", "Discovery to GA", "Cross-team collaboration"]
 company: "Microsoft"
 role: "Product Designer"
 duration: "TODO"
@@ -19,35 +19,37 @@ stats:
 ---
 
 import Stats from "../../components/content/Stats.astro";
-import Gallery from "../../components/content/Gallery.astro";
 import Quote from "../../components/content/Quote.astro";
 import AtAGlance from "../../components/content/AtAGlance.astro";
 import Cards from "../../components/content/Cards.astro";
 import BeforeAfter from "../../components/content/BeforeAfter.astro";
+import Screens from "../../components/content/Screens.astro";
 import Takeaway from "../../components/content/Takeaway.astro";
+import addComponents from "../../assets/work/component-collections/03.png";
+import connectAgents from "../../assets/work/component-collections/04.png";
 
-Enterprise makers were rebuilding the same topics, actions and knowledge in every agent they made. Component Collections lets them build those pieces once and reuse them across agents and environments, and lets ISVs package and sell them. I was the sole designer, from discovery through general availability, and in public preview about 1 in 8 agents on Copilot Studio used a collection.
+Makers build Copilot Studio agents from components: the conversation topics, actions and knowledge sources an agent uses. Before Component Collections, every agent needed its own copy of each one. I was the sole designer, from discovery through general availability, on the feature that lets makers bundle components into a collection and share it across many agents and environments. It was the second most-requested feature from customers, and in public preview 1 in 8 of all agents on the platform used a collection.
 
 <AtAGlance
-  problem="Makers rebuilt the same components in every agent. Sharing meant exporting a whole bot and redeploying it for even small updates, and several enterprise customers called it a blocker for adoption."
-  role="Sole designer from discovery to GA: framed the problem with Jobs to be Done, reworked the information architecture, designed the end-to-end experience, and made the case that it was urgent."
-  impact="Shipped to general availability. In public preview it had 4,000+ monthly users and was used by roughly 1 in 8 agents on the platform, a figure that became a recurring metric in leadership reviews."
+  problem="Makers rebuilt the same components in every agent. Sharing meant exporting a whole agent and redeploying it for even small updates, and several enterprise customers called it a blocker for adoption."
+  role="Partnered with our PM to win leadership buy-in, worked with Research to test the experience, reworked the information architecture, and designed the end-to-end flow."
+  impact="Shipped to general availability. In public preview, 4,000+ makers used it each month and 1 in 8 agents on the platform included a collection, a figure that became a recurring metric in leadership reviews."
   stats={[
-    { value: "#2", label: "Most-requested feature in the backlog" },
-    { value: "4,000+", label: "Monthly users in public preview" },
-    { value: "1 in 8", label: "Agents using a collection (Nov 2025)" },
+    { value: "#2", label: "Most-requested feature from customers" },
+    { value: "4,000+", label: "Monthly active users in public preview" },
+    { value: "1 in 8", label: "Of all Copilot Studio agents included a collection (Nov 2025)" },
   ]}
 />
 
 ![Component Collections in Copilot Studio](../../assets/work/component-collections/02.png)
 
-## The problem: the same work, rebuilt in every agent
+## Why rebuilding every agent was so costly
 
-Makers had no way to share, update or distribute components at scale. For organizations managing dozens or hundreds of agents, that was a real drag on velocity, a source of inconsistency across deployments, and a ceiling on what they could realistically build and maintain on the platform.
+For organizations running dozens or hundreds of agents, every copy was a liability. One change had to be made by hand in every agent, then redeployed. That slowed teams down, let agents drift out of sync, and put a ceiling on how much they could realistically build and maintain on the platform.
 
 <BeforeAfter
   before={[
-    "Export and import a whole bot to move content between agents",
+    "Export and import a whole agent to move content between agents",
     "A full redeployment for even minor updates",
     "The same components rebuilt in every agent and environment",
     "Duplicated effort and a higher risk of regressions",
@@ -60,18 +62,52 @@ Makers had no way to share, update or distribute components at scale. For organi
   ]}
 />
 
-<Gallery>
+## How it works
 
-![Components rebuilt across agents before Component Collections](../../assets/work/component-collections/03.png)
-![Component Collections sharing flow](../../assets/work/component-collections/04.png)
+<Screens
+  numbered
+  items={[
+    {
+      image: addComponents,
+      alt: "An empty component collection with an Add components button",
+      title: "Build a collection once",
+      text: "Makers add the topics, actions, entities and knowledge they want to share.",
+    },
+    {
+      image: connectAgents,
+      alt: "A dialog for choosing which agent to connect a collection to",
+      title: "Connect it to any agent",
+      text: "The same collection can be added to as many agents as need it, instead of being rebuilt in each.",
+    },
+  ]}
+/>
 
-</Gallery>
+## Making the case to leadership
 
-## Why it took advocacy to build
+Customers were asking for this, but the workarounds weren't obvious from the outside, so even internal stakeholders needed convincing that it was as urgent as customers said. I partnered with our PM on a presentation for senior leadership, including design leadership, built on two kinds of evidence:
 
-The feature came directly from customers, and it quickly became the second most-requested item in the Copilot Studio backlog. But the workarounds weren't obvious from the outside, so even internal stakeholders needed convincing that it was as urgent as customers said. Getting alignment meant understanding not just what customers were asking for, but why the existing options fell short and what the cost of doing nothing really was.
+<Cards
+  items={[
+    {
+      icon: "message",
+      title: "What customers were saying",
+      text: "Our PM gathered direct customer quotes and data on how many customers were asking for the feature.",
+    },
+    {
+      icon: "activity",
+      title: "What the workaround really cost",
+      text: "I designed a visual comparison of the workaround against early iterations of the feature, showing how much time, effort and money it would save customers.",
+    },
+  ]}
+/>
 
-## How I approached it
+<Takeaway label="What I learned">
+  Just because a problem isn't visible doesn't mean it isn't causing serious damage.
+</Takeaway>
+
+Making the case meant going deeper than the feature request and building a clear picture of the underlying need before proposing a design direction. That understanding is what got the feature prioritized, and it shaped every design decision that followed.
+
+## How I designed it
 
 <Cards
   numbered
@@ -79,12 +115,12 @@ The feature came directly from customers, and it quickly became the second most-
     {
       icon: "search",
       title: "Discovery",
-      text: "Used Jobs to be Done to map what both creators and consumers of collections needed, and found entry points at the agent and environment level.",
+      text: "Used Jobs to be Done to map what both the makers who build collections and the makers who use them needed, and found entry points at the agent and environment level.",
     },
     {
       icon: "users",
-      title: "Usability research",
-      text: "Set the goals for several rounds of studies with our researcher. The findings shaped permissions, access levels and how collections are managed.",
+      title: "Research partnership",
+      text: "Partnered with our researcher to set the goals for several rounds of usability studies. The findings shaped permissions, access levels and how collections are managed.",
     },
     {
       icon: "sitemap",
@@ -94,7 +130,7 @@ The feature came directly from customers, and it quickly became the second most-
     {
       icon: "message",
       title: "Cross-team alignment",
-      text: "Coordinated engineering, the Dataverse team, and PMs across Copilot Studio and Power Platform through triad, peer and experience reviews.",
+      text: "Aligned engineering, the Dataverse team, and PMs across Copilot Studio and Power Platform on technical constraints and consistent patterns, through triad, peer and experience reviews.",
     },
     {
       icon: "refresh",
@@ -106,36 +142,23 @@ The feature came directly from customers, and it quickly became the second most-
 
 ![Component Collections design iterations](../../assets/work/component-collections/05.png)
 
-<Quote by="Product Manager, Copilot Studio">
+## Results: the demand was real
+
+<Quote by="Product Manager, Copilot Studio" context="Before launch">
   We are expecting this feature to significantly increase Monthly Average Users/Revenue given it’s
   the second most requested feature in our backlog from customers
 </Quote>
-
-## Results
 
 <Stats
   items={[
     { value: "300k+", label: "Agents used Component Collections in public preview" },
     { value: "4,000+", label: "Monthly active users in public preview" },
-    { value: "12.5%", label: "Of all agents on the platform by November 2025" },
+    { value: "12.5%", label: "Of all Copilot Studio agents included a collection by November 2025" },
   ]}
 />
 
-The adoption numbers matched what customers had been telling us all along. Roughly 1 in 8 agents on the platform using a collection was called out internally as a significant milestone and became a recurring metric in leadership reviews.
-
-These figures are from the public preview period. The feature has since reached general availability, and GA usage data isn’t available to me.
-
-<Gallery>
+The adoption numbers matched what customers had been telling us. One in eight agents on the platform using a collection was called out internally as a significant milestone and became a recurring metric in leadership reviews. All figures are from the public preview.
 
 ![Component Collections usage after launch](../../assets/work/component-collections/06.png)
+
 ![Component Collections management screens](../../assets/work/component-collections/07.png)
-
-</Gallery>
-
-## What I learned
-
-<Takeaway>
-  Just because a problem isn't visible doesn't mean it isn't causing serious damage.
-</Takeaway>
-
-Surface-level workarounds made this feature seem less urgent than it was. Making the case meant going deeper than the feature request and building a clear picture of the underlying need before proposing a design direction. Being willing to admit what we don't yet understand, and doing the work to close that gap before jumping to solutions, is one of the most important things a designer brings to a product team.

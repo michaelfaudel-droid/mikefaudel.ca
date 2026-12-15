@@ -114,7 +114,7 @@ src/
     ui/                 Generic pieces: Button, Container, SectionHeading, Tag, CopyButton, WordFlip, ShineChip
     patterns/           Portfolio pieces: CaseStudyFeature (card), WorkStack (stacking list), ExperienceCard
     content/            Blocks used inside case study MDX: Stats, Facts, Gallery, Quote, LogoTicker,
-                        AtAGlance, Cards, BeforeAfter, Takeaway (icons: ui/Icon.astro)
+                        AtAGlance, Cards, BeforeAfter, Screens, Takeaway (icons: ui/Icon.astro)
   content.config.ts     Schema for case study front matter
   content/work/*.mdx    One file per case study (text and component blocks)
   data/experience.ts    Roles shown under "Experience" (Home uses `summary`, About uses `detail`)

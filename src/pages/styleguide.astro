@@ -22,6 +22,9 @@ import AtAGlance from "../components/content/AtAGlance.astro";
 import Cards from "../components/content/Cards.astro";
 import BeforeAfter from "../components/content/BeforeAfter.astro";
 import Takeaway from "../components/content/Takeaway.astro";
+import Screens from "../components/content/Screens.astro";
+import screenA from "../assets/work/component-collections/03.png";
+import screenB from "../assets/work/component-collections/04.png";
 import Icon, { type IconName } from "../components/ui/Icon.astro";
 
 const iconNames: IconName[] = [
@@ -271,6 +274,13 @@ const radii = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--ra
       />
       <BeforeAfter before={["How it worked before"]} after={["How it works after"]} />
       <Takeaway>One sentence that sums up the lesson.</Takeaway>
+      <Screens
+        numbered
+        items={[
+          { image: screenA, alt: "", title: "Screens", text: "A screenshot with a title and caption." },
+          { image: screenB, alt: "", title: "Second step", text: "Side by side, stacking on phones." },
+        ]}
+      />
       <div class="icon-row">
         {iconNames.map((name) => (
           <span title={name}><Icon name={name} /></span>
@@ -335,7 +345,8 @@ const radii = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--ra
   }
 
   section > :global(.wide),
-  section > :global(.takeaway) {
+  section > :global(.takeaway),
+  section > :global(.screens) {
     margin-bottom: var(--space-md);
   }
 
