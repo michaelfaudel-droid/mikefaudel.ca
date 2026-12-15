@@ -74,10 +74,33 @@ const preview = await getImage({ src: cover, width: 1200, format: "jpg" });
     max-width: none;
   }
 
-  /* Cards and other blocks get more room around them than paragraphs do. */
+  /*
+   * Vertical rhythm, loosest to tightest: sections get the most room above
+   * them, images and blocks get generous space around them, and paragraphs
+   * get enough to breathe at reading size.
+   */
+  .case-body > :global(* + *) {
+    margin-top: var(--space-md);
+  }
+
+  .case-body > :global(p:has(img)),
+  .case-body > :global(.gallery),
   .case-body > :global(.wide),
-  .case-body > :global(.takeaway) {
-    margin-block: var(--space-xl);
+  .case-body > :global(.takeaway),
+  .case-body > :global(.quote),
+  .case-body > :global(.stats),
+  .case-body > :global(.facts) {
+    margin-block: var(--space-2xl);
+  }
+
+  .case-body > :global(h2) {
+    margin-top: var(--space-3xl);
+  }
+
+  /* A heading stays close to whatever it introduces. */
+  .case-body.case-body > :global(h2 + *),
+  .case-body.case-body > :global(h3 + *) {
+    margin-top: var(--space-md);
   }
 
   /* Fixed to the bottom so it stays clear of the header's hide-on-scroll behaviour. */
