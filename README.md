@@ -1,11 +1,19 @@
 # mikefaudel.ca
 
-Portfolio site built with [Astro](https://astro.build), hosted on Cloudflare Workers
-(deploys automatically on every push to `main`).
+Portfolio site for Mike Faudel, a product designer focused on conversational AI. I moved it off Framer and rebuilt it as a hand-coded Astro site, working with Claude Code. I wanted to see how far a designer can take a production site with an AI coding agent, and to run my own work on a real design system rather than a style guide.
 
-**New here, or back after a while? Read [SITE-GUIDE.md](SITE-GUIDE.md) first.** It covers
-where everything lives (hosting, DNS, domain, Search Console), how to make common
-changes, and the design decisions already made.
+What's worth a look:
+
+- **Enforced design tokens.** Every raw value lives in `src/styles/tokens.css`. Stylelint fails the build if a hex colour, px spacing or raw font size shows up anywhere else.
+- **Semantic over primitive.** Components reference tokens like `--color-text-muted`, never `--gray-300`.
+- **Component layers.** Generic primitives in `ui/`, portfolio-specific compositions in `patterns/`.
+- **Living styleguide** at [/styleguide](https://www.mikefaudel.ca/styleguide), where every token and component gets a sample.
+- **Content as data.** Each case study is one MDX file and appears across the site automatically.
+- **Continuous deploy** to Cloudflare Workers on every push to `main`.
+
+## Working on the site
+
+New here, or back after a while? Read [SITE-GUIDE.md](https://github.com/michaelfaudel-droid/mikefaudel.ca/blob/main/SITE-GUIDE.md) first. It covers where everything lives (hosting, DNS, domain, Search Console), how to make common changes, and the design decisions already made.
 
 ## Commands
 
